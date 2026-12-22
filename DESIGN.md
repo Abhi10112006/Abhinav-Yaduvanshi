@@ -44,13 +44,21 @@ A deliberate mashup of **Swiss Editorial Monograph** (warm paper, hairline rules
 
 ## 5. Signature Components
 
-1. **Adaptive Liquid Glass Dock**: Floating pill navigation that shifts between daylight frosted glass and dark obsidian glass via `IntersectionObserver` as bands pass beneath it.
-2. **Ruled Work Ledger + GlassTabs Filter**: Horizontal 1px-ruled rows with sliding glass category filter (`All`, `Engineering`, `Interactive`, `Design`), pointer-tracking floating preview frame, and slide-over case-study drawer.
-3. **Obsidian Optical Lab**: Full-bleed dark chamber backed by a subtle, paused-when-hidden caustic light canvas shader, showcasing 3 specular pointer-tracking tilt cards (`Holo Card` principle).
-4. **Slide to Reveal Email Control**: Tactile Liquid Glass confirmation track inside the closing CTA band that unlocks direct email contact + instant clipboard copy feedback.
-5. **Wordmark Bleed Footer**: Oversized edge-to-edge cropped typography resting above a single ruled metadata line.
+1. **Adaptive 3D Liquid Glass Dock**: Floating pill navigation with Framer Motion shared `layoutId` refractive lens indicator shifting between Daylight and Obsidian glass via scroll probe.
+2. **Interactive 3D Hero Monolith (`Three.js`)**: Lazy-loaded `MeshPhysicalMaterial` crystalline sculpture with procedural studio softbox reflections, drag-to-orbit inertia, and live `Daylight` / `Prism` / `Obsidian` presets.
+3. **Site-Wide 3D Liquid Glass Buttons & Controls**: Every interactive element (`LiquidGlassButton`, `GlassSegmentedControl`, `GlassSwitch`, `GlassSlider`, `GlassBadge`, `ProjectDrawer`, `SlideToReveal`) shares multi-layer Fresnel bevels, pointer-tracked caustic glare, and spring magnetic physics.
+4. **Ruled Work Ledger + 3D Hover Preview**: `AnimatePresence` filtered ledger paired with a spring-damped frosted-glass floating preview frame and Prev/Next slide-over drawer.
+5. **Obsidian Optical Lab & Live Material Bench**: Single-pass WebGL GLSL caustic shader (auto-pauses offscreen), multi-depth Z-tilt cards, and real-time sliders that tune `--glass-blur`, `--glass-saturate`, and `--glass-refract-opacity` across the entire site.
+6. **Ethos Accordion & Wordmark Bleed Footer**: Scroll-linked progress hairline, expanding glass capability rows, drag-physics `Slide to Reveal` contact control, and pointer-swept `ABHINAV` wordmark.
 
-## 6. Explicit Don'ts
+## 6. Performance & Build Architecture
+
+- **Stack**: React 19, TypeScript (strict), Vite, Framer Motion, Three.js, Lucide Icons, bespoke Vanilla CSS.
+- **Image Optimization**: Responsive WebP plates (`800w` + `1344w`) reducing primary payload from **2,413 KB → 260 KB** (**89.2% smaller**), with eager LCP preload.
+- **Bundle Splitting**: `vendor-react`, `vendor-motion`, `vendor-three`, `vendor-icons`, plus lazy dynamic import for `HeroMonolith3D`.
+- **Runtime Discipline**: DPR capped (`<= 1.5` for 3D, `<= 1.0` for caustic shader), `IntersectionObserver` + `visibilitychange` loop pausing, `<MotionConfig reducedMotion="user">`, and automatic WebGL fallbacks.
+
+## 7. Explicit Don'ts
 
 - **No** purple/violet accents on dark surfaces.
 - **No** pulsing pill badges above the main `<h1>`.

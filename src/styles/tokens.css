@@ -1,0 +1,45 @@
+/* ==========================================================================
+   DESIGN TOKENS — REFRACTIVE DAYLIGHT MONOGRAPH v2
+   Single source of truth mirroring DESIGN.md
+   ========================================================================== */
+
+:root {
+  /* Daylight Monograph Surfaces */
+  --bg-paper: #F5F3EE;
+  --surface-paper: #FDFCFA;
+  --rule-light: rgba(19, 19, 18, 0.13);
+  --ink-primary: #131312;
+  --ink-secondary: #58554F;
+  --ink-muted: #76726A;
+
+  /* Obsidian Chamber Surfaces */
+  --bg-obsidian: #0B0C0F;
+  --surface-graphite: #14161B;
+  --rule-dark: rgba(255, 255, 255, 0.12);
+  --ink-inverse: #F2F3F5;
+  --ink-inverse-muted: #9BA1AE;
+
+  /* Surgical Accents — Swiss Vermilion + Optical Ice */
+  --accent-vermilion: #C84B31;
+  --accent-ice: #7DD3FC;
+
+  /* Live Optical Controls (updated interactively from Optical Lab) */
+  --glass-blur: 22px;
+  --glass-saturate: 175%;
+  --glass-refract-opacity: 1;
+  --glass-tint-strength: 1;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Layout & Spacing */
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --container-max: 1300px;
+  --section-pad: clamp(4.75rem, 9vw, 8.75rem);
+
+  /* Optical Timing Curves */
+  --ease-optical: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
