@@ -1,0 +1,252 @@
+@import 'tailwindcss';
+
+/* Sync Tailwind `dark:` variant with `<html data-theme="dark">` & `.dark` */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+@theme {
+  --font-sans: 'DM Sans', 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --text-micro: 0.6875rem;
+  --text-micro--line-height: 1.5;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.5;
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.5;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.55;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.7;
+  --text-lead: 1.0625rem;
+  --text-lead--line-height: 1.65;
+  --text-title: 1.375rem;
+  --text-title--line-height: 1.25;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-css: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ==========================================================================
+   MATERIAL 3 EXPRESSIVE × LIQUID GLASS DESIGN TOKENS
+   Light: Daylight Mineral Tonal Palette | Dark: Cosmic Observatory Obsidian
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Liquid Glass Engine Core Surface Tokens */
+  --background: #F4F5FA;
+  --foreground: #11131B;
+  --muted: #E9ECF6;
+  --muted-foreground: #555A6B;
+  --faint: #6E7387;
+  --border: rgba(17, 19, 27, 0.09);
+  --border-strong: rgba(17, 19, 27, 0.16);
+  --stage: #E6E9F5;
+  --code: #ECEFF8;
+  --surface: #FFFFFF;
+
+  --brand: #2563EB;
+  --ring: #2563EB;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --destructive: #DC2626;
+  --input: var(--border-strong);
+
+  /* Material 3 Expressive Tonal Surfaces & Roles (Light) */
+  --m3-surface: #F4F5FA;
+  --m3-surface-container-low: #FFFFFF;
+  --m3-surface-container: #ECEFF8;
+  --m3-surface-container-high: #E2E6F3;
+  --m3-primary: #2457D6;
+  --m3-on-primary: #FFFFFF;
+  --m3-primary-container: #DBE4FF;
+  --m3-on-primary-container: #001849;
+  --m3-secondary-container: #E7E0EC;
+  --m3-on-secondary-container: #1D192B;
+  --m3-tertiary: #C95B1E;
+  --m3-tertiary-container: #FFDFCE;
+  --m3-on-tertiary-container: #381200;
+  --m3-emerald-container: #D1FAE5;
+  --m3-on-emerald-container: #064E3B;
+  --m3-outline: rgba(17, 19, 27, 0.16);
+  --m3-outline-variant: rgba(17, 19, 27, 0.09);
+
+  interpolate-size: allow-keywords;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Liquid Glass Engine Core Surface Tokens (Cosmic Dark) */
+  --background: #090B11;
+  --foreground: #F4F6FB;
+  --muted: #141824;
+  --muted-foreground: #9AA2B8;
+  --faint: #7E879F;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --stage: #111521;
+  --code: #0E111B;
+  --surface: #111420;
+
+  --brand: #3291FF;
+  --ring: #5BA8FF;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--background);
+  --popover-foreground: var(--foreground);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --destructive: #F87171;
+  --input: var(--border-strong);
+
+  /* Material 3 Expressive Tonal Surfaces & Roles (Dark Observatory) */
+  --m3-surface: #090B11;
+  --m3-surface-container-low: #10131D;
+  --m3-surface-container: #151926;
+  --m3-surface-container-high: #1C2132;
+  --m3-primary: #8AB4FF;
+  --m3-on-primary: #06214D;
+  --m3-primary-container: #173466;
+  --m3-on-primary-container: #D8E6FF;
+  --m3-secondary-container: #222638;
+  --m3-on-secondary-container: #E4E8F5;
+  --m3-tertiary: #FFB870;
+  --m3-tertiary-container: #4E2C0A;
+  --m3-on-tertiary-container: #FFDFBE;
+  --m3-emerald-container: #0D3B2E;
+  --m3-on-emerald-container: #A7F3D0;
+  --m3-outline: rgba(255, 255, 255, 0.17);
+  --m3-outline-variant: rgba(255, 255, 255, 0.09);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-stage: var(--stage);
+  --color-code: var(--code);
+  --color-surface: var(--surface);
+  --color-brand: var(--brand);
+  --color-ring: var(--ring);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    --glass-surface: var(--stage);
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--brand) 28%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  button,
+  a,
+  summary,
+  [role='button'],
+  [role='slider'],
+  [role='switch'],
+  [role='tab'] {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* M3 Expressive Card & Elevation Utilities */
+.m3-card {
+  background: var(--m3-surface-container-low);
+  border: 1px solid var(--m3-outline-variant);
+  border-radius: 28px;
+  transition:
+    border-color 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
+}
+
+.m3-card:hover {
+  border-color: var(--m3-outline);
+}
+
+.m3-card-tonal {
+  background: var(--m3-surface-container);
+  border: 1px solid var(--m3-outline-variant);
+  border-radius: 28px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth fade for glass scroll clearance on mobile */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 5.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

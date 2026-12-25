@@ -1,10 +1,16 @@
-import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
+import path from 'node:path';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [react()],
-  // Relative base ensures assets resolve on root domains, GitHub Pages subpaths, and local previews
+  plugins: [tailwindcss(), react()],
   base: './',
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, './src'),
+    },
+  },
   build: {
     target: 'es2022',
     cssCodeSplit: true,
@@ -14,8 +20,9 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return undefined;
-          if (id.includes('three')) return 'vendor-three';
-          if (id.includes('framer-motion')) return 'vendor-motion';
+          if (id.includes('@ui-sdk')) return 'vendor-ui-sdk';
+          if (id.includes('framer-motion') || id.includes('motion')) return 'vendor-motion';
+          if (id.includes('@number-flow')) return 'vendor-number';
           if (id.includes('lucide-react')) return 'vendor-icons';
           if (id.includes('react')) return 'vendor-react';
           return undefined;
